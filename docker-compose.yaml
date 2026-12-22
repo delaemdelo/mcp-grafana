@@ -198,7 +198,7 @@ services:
     entrypoint: ["sh", "/seed.sh"]
 
   opensearch:
-    image: opensearchproject/opensearch:3.10.1@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464
+    image: opensearchproject/opensearch:3.10.1@sha256:e4376b22e50c281676aba06a35eefcb28c6481d956ac751c71f2a4551eb4a108
     environment:
       - discovery.type=single-node
       - DISABLE_SECURITY_PLUGIN=true
@@ -257,7 +257,7 @@ services:
       retries: 5
 
   influxdb:
-    image: influxdb:2.10@sha256:94e98bf5a07587c91bac4f6059aa2ddc172cd246bbd296852a30654192a38a03
+    image: influxdb:2.10@sha256:31744e294887be53884d2f1dc4b933d652c6be0517f3334171ca3be2d945b065
     ports:
       - "${INFLUXDB_HOST_PORT:-8086}:8086"
     # No DOCKER_INFLUXDB_INIT_* here. On a busy host the 2.10 image setup can
