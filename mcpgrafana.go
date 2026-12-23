@@ -705,13 +705,21 @@ var version string
 // It prefers an ldflags-injected value, then falls back to runtime/debug build info,
 // and finally returns "(devel)" for local development builds.
 var Version = sync.OnceValue(func() string {
-	if version != "" {
-		return version
+	v := version
+	if v == "" {
+		if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" {
+			v = bi.Main.Version
+		}
 	}
-	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" {
-		return bi.Main.Version
+	if v == "" {
+		v = "(devel)"
 	}
-	return "(devel)"
+	// DelaemDelo fork marker: mark the resolved version so --version and
+	// user-agent clearly distinguish this build from upstream releases.
+	if !strings.HasSuffix(v, ".dd") {
+		v += ".dd"
+	}
+	return v
 })
 
 // UserAgent returns the user agent string for HTTP requests.

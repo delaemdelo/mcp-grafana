@@ -582,7 +582,7 @@ func TestVersionOutput(t *testing.T) {
 
 		got, err := exec.Command(bin, "--version").Output()
 		require.NoError(t, err)
-		assert.Equal(t, "v1.2.3", strings.TrimSpace(string(got)))
+		assert.Equal(t, "v1.2.3.dd", strings.TrimSpace(string(got))) // dd fork: .dd marker appended
 	})
 }
 

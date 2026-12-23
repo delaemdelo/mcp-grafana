@@ -22,7 +22,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	mcpgrafana "github.com/grafana/mcp-grafana/v2"
-	"github.com/grafana/mcp-grafana/v2/observability"
+		delafork "github.com/grafana/mcp-grafana/v2/dd"
+"github.com/grafana/mcp-grafana/v2/observability"
 	"github.com/grafana/mcp-grafana/v2/resources"
 	"github.com/grafana/mcp-grafana/v2/tools"
 	"github.com/grafana/mcp-grafana/v2/usagestats"
@@ -675,6 +676,7 @@ func newServer(serverName string, dt disabledTools, obs *observability.Observabi
 	})
 
 	dt.processTools(s)
+	delafork.GetUsageGuide.Register(s)
 	mcpgrafana.RegisterAppResources(s)
 	resources.Register(s, dt.resourceKinds()...)
 
