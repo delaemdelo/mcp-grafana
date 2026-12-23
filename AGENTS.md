@@ -25,3 +25,23 @@ Go server and tools live at the root. `ui/mcp-apps` uses React, Vitest, and Test
   A request to open a PR does not authorize a push.
 - Ordinary contributions do not edit CHANGELOG.md. Release preparation is a separate workflow.
 - Report skipped or unavailable checks. Cloud checks require credentials.
+
+## DelaemDelo fork (dd)
+
+This repository is the DelaemDelo fork of grafana/mcp-grafana. Fork-specific
+rules, on top of everything above:
+
+- Binary versions carry a `.dd` suffix (appended in `mcpgrafana.go Version()`).
+  Keep it when touching version code; `TestVersionOutput` in
+  `cmd/mcp-grafana/main_test.go` asserts it.
+- Fork tools live in the `dd/` package and are registered in
+  `cmd/mcp-grafana/main.go` (`newServer`), outside the upstream tool catalog
+  (`tools/catalog.go`). Do not move them into the catalog: upstream CI
+  requires an issue for catalog changes and we want conflict-free merges.
+- `dd/USAGE.md` is embedded into the `get_usage_guide` tool. If you change
+  tool behaviour or add a dd tool, update that file in the same commit.
+- Upstream `AGENTS.md` content above is contributor guidance from
+  grafana/mcp-grafana and is kept as-is to minimize merge conflicts; fork
+  additions live only in this section at the end of the file.
+- Sync routine: `git fetch upstream && git merge upstream/main`, then
+  `go test ./cmd/mcp-grafana/` and rebuild `./cmd/mcp-grafana`.
