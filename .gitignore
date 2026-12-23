@@ -31,3 +31,4 @@ ui/mcp-apps/playwright-report/
 ui/mcp-apps/test-results/
 ui/mcp-apps/harness/basic-host/.cache/
 ui/mcp-apps/harness/basic-host/upstream-cache/
+mcp-grafana
