@@ -45,3 +45,14 @@ rules, on top of everything above:
   additions live only in this section at the end of the file.
 - Sync routine: `git fetch upstream && git merge upstream/main`, then
   `go test ./cmd/mcp-grafana/` and rebuild `./cmd/mcp-grafana`.
+
+## DelaemDelo fork: CI discipline
+
+Every push to this fork triggers CI (GitHub Actions). Rules:
+
+1. After pushing, **check the CI status immediately**. Do not report a
+   change as done until workflows are green.
+2. A green local run is necessary but not sufficient: linters in CI see
+   what local pytest/go test silently pass (e.g. shadowed duplicate test
+   definitions).
+3. If CI fails: fix, push, wait for CI again. Never leave main red.
