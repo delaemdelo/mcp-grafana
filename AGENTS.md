@@ -46,13 +46,12 @@ rules, on top of everything above:
 - Sync routine: `git fetch upstream && git merge upstream/main`, then
   `go test ./cmd/mcp-grafana/` and rebuild `./cmd/mcp-grafana`.
 
-## DelaemDelo fork: CI discipline
+## DelaemDelo fork: verification without CI
 
-Every push to this fork triggers CI (GitHub Actions). Rules:
+This fork is hosted on a remote git (github.com) — it has no CI of its
+own (CI applies only to repos hosted on gitea.delaemdelo.com). Local
+verification before every push replaces it:
 
-1. After pushing, **check the CI status immediately**. Do not report a
-   change as done until workflows are green.
-2. A green local run is necessary but not sufficient: linters in CI see
-   what local pytest/go test silently pass (e.g. shadowed duplicate test
-   definitions).
-3. If CI fails: fix, push, wait for CI again. Never leave main red.
+1. `go vet ./... && go test ./cmd/mcp-grafana/ && go build -o /dev/null ./cmd/mcp-grafana`
+2. Push only after a green run — "done" means: local tests passed and
+   the push reached the remote.
